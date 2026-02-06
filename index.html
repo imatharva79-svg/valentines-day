@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine? 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=DM+Sans:wght@400;500;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--pink:#FFB3D9;
+--soft-pink:#FFE5F1;
+--coral:#FF8FAB;
+--beige:#FFF5E4;
+--soft-red:#FF6B9D;
+--cream:#FFFEF9;
+--text:#5A4A4A;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:linear-gradient(135deg,var(--beige),var(--soft-pink));
+color:var(--text);
+overflow-x:hidden;
+}
+
+.container{max-width:900px;margin:auto;padding:20px;position:relative;z-index:2}
+
+.hero{text-align:center;padding:80px 20px}
+.hero h1{
+font-family:'Righteous';
+font-size:clamp(2.5rem,8vw,5rem);
+color:var(--soft-red);
+margin-bottom:20px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{50%{transform:translateY(-10px)}}
+
+.hero p{font-size:1.3rem;margin-bottom:40px}
+
+.button-container{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;min-height:150px}
+
+.btn{
+font-family:'Fredoka';
+font-size:1.5rem;
+padding:20px 50px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.4s;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.btn-yes{
+background:linear-gradient(135deg,var(--soft-red),var(--coral));
+color:white;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+.btn-no{background:#ddd;position:relative}
+.btn-no.running{position:absolute}
+
+.success-section{display:none;text-align:center;padding:60px}
+.success-section.show{display:block;animation:zoom .5s}
+
+@keyframes zoom{from{transform:scale(.8);opacity:0}}
+
+.love-letter,.date-plans,.final-question{
+background:white;
+border-radius:20px;
+padding:40px;
+margin:40px 0;
+box-shadow:0 10px 40px rgba(0,0,0,.1);
+}
+
+.envelope{
+width:200px;height:150px;margin:auto;cursor:pointer;
+background:var(--pink);
+border-radius:12px;
+display:flex;align-items:center;justify-content:center;
+font-size:2rem;
+}
+
+.letter-content{max-height:0;overflow:hidden;transition:.5s}
+.envelope.open + .letter-content{max-height:1000px;margin-top:20px}
+
+.section-title{
+font-family:'Righteous';
+font-size:2.5rem;
+color:var(--soft-red);
+text-align:center;
+margin-bottom:30px;
+}
+
+.photo-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px
+}
+
+.photo-card{
+background:white;
+border-radius:20px;
+padding:15px;
+box-shadow:0 6px 18px rgba(0,0,0,.1);
+}
+
+.photo-placeholder{
+width:100%;
+aspect-ratio:1;
+object-fit:cover;
+border-radius:15px;
+display:block;
+}
+
+.date-item{
+background:var(--soft-pink);
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.surprise-btn{
+background:linear-gradient(135deg,var(--coral),var(--soft-red));
+color:white;
+border:none;
+padding:18px;
+border-radius:14px;
+cursor:pointer;
+font-size:1.1rem;
+margin-top:10px;
+width:100%;
+}
+
+.surprise-message{
+max-height:0;
+overflow:hidden;
+transition:.5s;
+background:var(--cream);
+border-radius:12px;
+padding:0 20px;
+}
+
+.surprise-message.show{
+max-height:300px;
+padding:20px;
+margin-top:10px;
+}
+
+.confetti{
+position:fixed;
+width:10px;height:10px;
+animation:fall 3s linear forwards;
+z-index:1000;
+}
+
+@keyframes fall{to{transform:translateY(100vh) rotate(360deg);opacity:0}}
+
+footer{text-align:center;padding:40px;font-size:1.1rem}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section class="hero">
+<h1>Will You Be My Valentine, Janu? 💕</h1>
+<p>My cutie patootie— Hope u like this baby yes i used chatgpt a little 😭 but i made this wit all my heart for u press the envelope after u choose 
+</p>
+
+<div class="button-container" id="buttonContainer">
+<button class="btn btn-yes" id="yesBtn">YES 💖</button>
+<button class="btn btn-no" id="noBtn">No 😢</button>
+</div>
+</section>
+
+<section class="success-section" id="successSection">
+<h2>LETS GO U SAID YES!! 🎉</h2>
+<p>NOW SCROLL DOWN AND SEE/p>
+</section>
+
+<section class="love-letter">
+<div class="envelope" id="envelope">💌</div>
+<div class="letter-content">
+Toshu my janu,<br><br>
+U have no idea how much better my life got when u entered my life u make everything better Each moment we spend i love with all my heart and i wanna spend this valentines wit u tbh every valentines wit you. Ur the most beautiful girl ever u make everything better if i ever did something wrong im sorry about that baby but i truly love u wit all my heart baby and i always will no matter what. I adore u i respect u more than anything ur everything baby i love u <br><br>
+— ur athu ❤️
+</div>
+</section>
+
+<section>
+<h2 class="section-title">I love u-our moments</h2>
+
+<div class="photo-grid">
+
+<div class="photo-card">
+<img src="IMG_1876.jpg" class="photo-placeholder">
+<div class="photo-content">my fav pic</div>
+</div>
+
+<div class="photo-card">
+<video class="photo-placeholder" controls autoplay muted loop>
+<source src="70290C2D-D48A-4A5B-84DC-D24B4E5D4A3F.mp4" type="video/mp4">
+</video>
+<div class="photo-content">ur eyes tho</div>
+</div>
+
+<div class="photo-card">
+<img src="IMG_2182.JPG" class="photo-placeholder">
+<div class="photo-content">ik u judging</div>
+</div>
+
+<div class="photo-card">
+<img src="IMG_2374.JPG" class="photo-placeholder">
+<div class="photo-content">i love this</div>
+</div>
+
+</div>
+</section>
+
+<section class="date-plans">
+<h2 class="section-title">Date Plans u choose the plan🌹</h2>
+<div class="date-item"> Be in the car</div>
+<div class="date-item"> Go outside to eat</div>
+<div class="date-item">🌅 look at the Sunset togeather</div>
+<div class="date-item">🎮 arcade or play games in the car</div>
+<div class="date-item">sleep fr</div>
+</section>
+
+<section>
+<h2 class="section-title"> For You 💌</h2>
+
+<button class="surprise-btn" onclick="toggleSurprise(1)">Open #1</button>
+<div class="surprise-message" id="s1">u make me a better person.</div>
+
+<button class="surprise-btn" onclick="toggleSurprise(2)">Open #2</button>
+<div class="surprise-message" id="s2">u got the best smile and eyes</div>
+
+<button class="surprise-btn" onclick="toggleSurprise(3)">Open #3</button>
+<div class="surprise-message" id="s3">U inspire me to do better</div>
+</section>
+
+<section class="final-question">
+<h2>WILL U BE MY VALENTIN? 🥺 Reply on snap </h2>
+</section>
+
+<footer>
+By athu ❤️
+</footer>
+
+</div>
+
+<script>
+function createConfetti(){
+for(let i=0;i<120;i++){
+setTimeout(()=>{
+let d=document.createElement('div');
+d.className='confetti';
+d.style.left=Math.random()*100+'%';
+d.style.background=['#FF8FAB','#FFB3D9','#FFD700'][Math.floor(Math.random()*3)];
+document.body.appendChild(d);
+setTimeout(()=>d.remove(),3000);
+},i*15);
+}
+}
+
+yesBtn.onclick=()=>{
+buttonContainer.style.display='none';
+successSection.classList.add('show');
+createConfetti();
+}
+
+let attempts=0;
+noBtn.onmouseenter=()=>{
+attempts++;
+noBtn.classList.add('running');
+noBtn.style.left=Math.random()*300+'px';
+noBtn.style.top=Math.random()*120+'px';
+yesBtn.style.transform=`scale(${1+attempts*.15})`;
+}
+
+envelope.onclick=()=>envelope.classList.toggle('open');
+
+function toggleSurprise(n){
+document.getElementById('s'+n).classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
